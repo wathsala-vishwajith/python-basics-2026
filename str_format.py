@@ -51,5 +51,32 @@ print(s16) #prints Hello, World!, MyClassRepr(name=Python, version=3.9)
 s17 = f"{obj2!a}" #calls __ascii__ method of obj2
 print(s17) #prints Hello, World!, MyClassAscii(name=Python, version=3.9)
 
+## Examples from the docs
+s18 = "repr() shows quotes: {!r}; str() doesn't: {!s}".format('test1', 'test2')
+print(s18)
 
 
+print('{:<30}'.format('left aligned'))
+print('{:>30}'.format('right aligned'))
+print('{:^30}'.format('centered'))
+print('{:*^30}'.format('centered'))  # use '*' as a fill char
+
+
+print('{:+f}; {:+f}'.format(3.14, -3.14))  # show it always
+print('{: f}; {: f}'.format(3.14, -3.14))  # show a space for positive numbers
+print('{:-f}; {:-f}'.format(3.14, -3.14))  # show only the minus -- same as '{:f}; {:f}')
+
+# format also supports binary numbers
+print("int: {0:d};  hex: {0:x};  oct: {0:o};  bin: {0:b}".format(42))
+
+# with 0x, 0o, or 0b as prefix:
+print("int: {0:d};  hex: {0:#x};  oct: {0:#o};  bin: {0:#b}".format(42))
+
+from string import Template
+s = Template('$who likes $what')
+print(s.substitute(who='tim', what='kung pao'))
+
+d = dict(who='tim')
+# print(Template('Give $who $100').substitute(d)) # ValueError: because $100 is taken as a placeholder. use $$100 
+# print(Template('$who likes $what').substitute(d)) # KeyError: 'what' because 'what' is not in the dictionary d
+print(Template('$who likes $what').safe_substitute(d)) # prints tim likes $what 
